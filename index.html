@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamiso Deals</title>
+<style>
+:root{--g:#087f5b;--bg:#f4f8f6}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18231f}
+header{background:linear-gradient(120deg,#075c43,#12a06f);color:#fff;padding:24px 16px}.wrap{max-width:1000px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0 0 8px}header p{margin:0}
+main{padding:18px 16px}.notice{background:#fff4d6;border-left:4px solid #d99b00;padding:12px;border-radius:8px;line-height:1.5}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button,select,input{font:inherit;border-radius:9px;padding:11px;border:1px solid #cbd8d1}
+button{background:var(--g);color:white;border:0;cursor:pointer;font-weight:bold}button.secondary{background:#187eae}
+input{width:100%;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#fff;border:1px solid #e0e9e4;border-radius:13px;padding:15px}.pic{height:105px;background:#e7f4ed;border-radius:10px;display:grid;place-items:center;font-size:45px}
+.card h3{margin:12px 0 6px}.card p{color:#52645b;line-height:1.45}.muted{color:#607168;font-size:13px}
+.panel{background:#fff;border:1px solid #e0e9e4;border-radius:13px;padding:16px;margin-top:18px}
+.hidden{display:none}footer{padding:25px 0;color:#64746c;font-size:13px}
+</style></head>
+<body>
+<header><div class="wrap top"><div><h1>Kamiso Deals</h1><p id="tagline">Oomishaalee gaarii argadhu; hiriyoota kee waliin qoodi.</p></div>
+<label id="langlabel">Afaan <select id="lang" onchange="setLang(this.value)"><option value="om">Afaan Oromoo</option><option value="am">አማርኛ</option><option value="en">English</option></select></label></div></header>
+<main class="wrap">
+<div class="notice" id="notice"></div>
+<nav><button onclick="show('shop')" id="navshop">Oomishaalee</button><button onclick="show('member')" id="navmember">Membership</button><button onclick="show('affiliate')" id="naffiliate">Affiliate</button><button onclick="show('admin')" id="navadmin">Admin demo</button></nav>
+<section id="shop"><input id="search" placeholder="Oomisha barbaadi..." oninput="filter()"><div class="grid" id="items">
+<article class="card" data-name="headphone"><div class="pic">🎧</div><h3 data-t="headphone">Headphones</h3><p data-t="headDesc">Oomisha sagalee dhaggeeffachuuf.</p><p class="muted">ETB — gatii dabaluu</p><button onclick="share('Headphones')" data-t="share">Telegram irratti qoodi</button><button class="secondary" onclick="alert('Demo: linkii bittaa oomisha dhugaa itti dabali.')" data-t="buy">Bituu</button></article>
+<article class="card" data-name="smart watch"><div class="pic">⌚</div><h3 data-t="watch">Smart Watch</h3><p data-t="watchDesc">Sa'aatii ammayyaa.</p><p class="muted">ETB — gatii dabaluu</p><button onclick="share('Smart Watch')" data-t="share">Telegram irratti qoodi</button><button class="secondary" onclick="alert('Demo: linkii bittaa oomisha dhugaa itti dabali.')" data-t="buy">Bituu</button></article>
+<article class="card" data-name="school bag"><div class="pic">🎒</div><h3 data-t="bag">School Bag</h3><p data-t="bagDesc">Boorsaa barnootaa.</p><p class="muted">ETB — gatii dabaluu</p><button onclick="share('School Bag')" data-t="share">Telegram irratti qoodi</button><button class="secondary" onclick="alert('Demo: linkii bittaa oomisha dhugaa itti dabali.')" data-t="buy">Bituu</button></article>
+</div></section>
+<section id="member" class="panel hidden"><h2 id="mTitle">Membership</h2><p id="mText">Miseensummaa fi faayidaa isaa asitti ibsi. Kaffaltiin ammaa demo qofa.</p><button onclick="paymentDemo()">Telebirr / CBE</button></section>
+<section id="affiliate" class="panel hidden"><h2 id="aTitle">Affiliate</h2><p id="aText">Linkii oomisha qooduun komishinii bittaa mirkanaa'e irraa argachuun ni danda'ama yoo sagantaan affiliate seeraan hayyamame jiraate.</p><input id="affiliateName" placeholder="Maqaa affiliate (demo)"><button onclick="makeLink()">Linkii demo uumi</button><p id="affiliateResult"></p></section>
+<section id="admin" class="panel hidden"><h2>Admin dashboard (demo)</h2><p>Asitti oomisha, gatii, bittaa fi komishinii galmeessuu ni dandeessa. Kun demo dha; login fi database hin qabu.</p><p>Payments: Telebirr — pending integration; CBE — pending integration.</p></section>
+<footer id="foot">Odeeffannoo oomishaa, gatii fi linkii bittaa sirrii qofa fayyadami. PIN, password ykn API secret website fuulduraatti hin kaa'in.</footer>
+</main>
+<script>
+const T={
+om:{tag:"Oomishaalee gaarii argadhu; hiriyoota kee waliin qoodi.",notice:"Hubachiisa: Kun demo dha. Kaffaltii Telebirr/CBE dhugaa hin raawwatu; API daldalaa ofiisaa fi mirkaneessa server barbaada. PIN, password ykn iccitii API hin qoodin.",shop:"Oomishaalee",member:"Membership",affiliate:"Affiliate",admin:"Admin demo",search:"Oomisha barbaadi...",headphone:"Headphones",headDesc:"Oomisha sagalee dhaggeeffachuuf.",watch:"Smart Watch",watchDesc:"Sa'aatii ammayyaa.",bag:"School Bag",bagDesc:"Boorsaa barnootaa.",share:"Telegram irratti qoodi",buy:"Bituu",mTitle:"Membership",mText:"Miseensummaa fi faayidaa isaa asitti ibsi. Kaffaltiin ammaa demo qofa.",aTitle:"Affiliate",aText:"Linkii oomisha qooduun komishinii bittaa mirkanaa'e irraa argachuun ni danda'ama yoo sagantaan seeraan hayyamame jiraate.",foot:"Odeeffannoo oomishaa, gatii fi linkii bittaa sirrii qofa fayyadami."},
+am:{tag:"ጥራት ያላቸውን ምርቶች ያግኙ እና ያጋሩ።",notice:"ማስታወሻ፦ ይህ የሙከራ ስሪት ነው። እውነተኛ የTelebirr/CBE ክፍያ አያከናውንም፤ የነጋዴ API እና የአገልጋይ ማረጋገጫ ያስፈልጋል። PIN፣ የይለፍ ቃል ወይም API ሚስጥር አታጋሩ።",shop:"ምርቶች",member:"አባልነት",affiliate:"አፊሊየት",admin:"የአስተዳዳሪ ሙከራ",search:"ምርት ይፈልጉ...",headphone:"ሄድፎን",headDesc:"የድምፅ ማዳመጫ።",watch:"ስማርት ሰዓት",watchDesc:"ዘመናዊ ሰዓት።",bag:"የትምህርት ቦርሳ",bagDesc:"የተማሪ ቦርሳ።",share:"በቴሌግራም አጋራ",buy:"ግዛ",mTitle:"አባልነት",mText:"የአባልነት ጥቅሞችን እዚህ ያብራሩ። ክፍያው ለጊዜው የሙከራ ነው።",aTitle:"አፊሊየት",aText:"በሕጋዊ ፈቃድ ያለው ፕሮግራም ካለ በተረጋገጠ ግዢ ላይ ኮሚሽን ሊገኝ ይችላል።",foot:"ትክክለኛ የምርት መረጃ፣ ዋጋ እና የግዢ ሊንክ ብቻ ይጠቀሙ።"},
+en:{tag:"Discover useful products and share them with friends.",notice:"Notice: This is a demo. It does not process real Telebirr/CBE payments; official merchant API access and server-side verification are required. Never share PINs, passwords or API secrets.",shop:"Products",member:"Membership",affiliate:"Affiliate",admin:"Admin demo",search:"Search products...",headphone:"Headphones",headDesc:"Audio product listing.",watch:"Smart Watch",watchDesc:"Modern smart watch.",bag:"School Bag",bagDesc:"Student school bag.",share:"Share on Telegram",buy:"Buy",mTitle:"Membership",mText:"Describe membership benefits here. Payment is demo only.",aTitle:"Affiliate",aText:"Earn commission from verified purchases only if you are approved for a legitimate affiliate program.",foot:"Use accurate product information, prices and purchase links only."}
+};
+function setLang(l){let t=T[l];document.documentElement.lang=l;document.getElementById('tagline').textContent=t.tag;document.getElementById('notice').textContent=t.notice;document.getElementById('navshop').textContent=t.shop;document.getElementById('navmember').textContent=t.member;document.getElementById('naffiliate').textContent=t.affiliate;document.getElementById('navadmin').textContent=t.admin;document.getElementById('search').placeholder=t.search;document.getElementById('mTitle').textContent=t.mTitle;document.getElementById('mText').textContent=t.mText;document.getElementById('aTitle').textContent=t.aTitle;document.getElementById('aText').textContent=t.aText;document.getElementById('foot').textContent=t.foot;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);}
+function show(id){['shop','member','affiliate','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function filter(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(q)?'':'none');}
+function share(p){let u=location.href;let text=encodeURIComponent('Kamiso Deals: '+p+' '+u);window.open('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+text,'_blank');}
+function paymentDemo(){alert('Demo only: Telebirr/CBE payment gateway must be connected and verified by the merchant server.');}
+function makeLink(){let n=document.getElementById('affiliateName').value.trim();if(!n){alert('Maqaa galchi / Enter a name');return;}document.getElementById('affiliateResult').textContent='Demo affiliate link: '+location.href+'?ref='+encodeURIComponent(n);}
+setLang('om');
+</script></body></html>
